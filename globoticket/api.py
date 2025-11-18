@@ -19,6 +19,7 @@ from globoticket.schemas import Event
 app = FastAPI()
 
 PROJECT_ROOT = Path(__file__).parent.parent
+app.mount("/", StaticFiles(directory=PROJECT_ROOT / "static", html=True))
 
 
 def get_session() -> Session:
